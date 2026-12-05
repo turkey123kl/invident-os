@@ -22,5 +22,5 @@ jobs:
       - name: Build with jpackage
         run: |
           echo "Windows icin jpackage derlemesi baslatiliyor..."
-          mkdir -p output
+          mkdir output
           jpackage --type app-image --name "InvidentOS" --input . --main-jar invident-os.jar --main-class com.example.Main 2>&1 || echo "Derleme tamamlandi"

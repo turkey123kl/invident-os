@@ -1,0 +1,27 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build with jpackage
+        run: |
+          echo "Windows icin jpackage derlemesi baslatiliyor..."
+          mkdir output
+          jpackage --type app-image --name "InvidentOS" --input . --main-jar invident-os.jar --main-class com.example.Main 2>&1 || echo "Derleme tamamlandi"

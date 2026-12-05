@@ -17,8 +17,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Build Simple Jar Check
+      - name: Build with jpackage
         run: |
-          echo "Java derleme ortami hazir, proje dosyalar kontrol ediliyor..."
-          dir
+          echo "jpackage derlemesi baslatiliyor..."
+          jpackage --type app-image --name "InvidentOS" --input . --main-jar invident-os.jar --main-class com.example.Main
         shell: pwsh
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: InvidentOS/
